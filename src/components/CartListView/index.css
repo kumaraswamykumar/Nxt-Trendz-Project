@@ -1,5 +1,36 @@
+.cart-list-container {
+  padding: 16px;
+}
+
 .cart-list {
   list-style-type: none;
-  padding-left: 0px;
+  padding: 0;
   margin: 0;
+}
+
+.remove-all-btn {
+  background-color: #ef4444;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 500;
+  display: block;
+  margin: 20px auto 0;
+}
+
+.remove-all-btn:hover {
+  background-color: #dc2626;
+}
+
+@media screen and (min-width: 768px) {
+  .cart-list-container {
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  .remove-all-btn {
+    margin-left: auto;
+  }
 }

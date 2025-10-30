@@ -1,29 +1,33 @@
+import {useContext} from 'react'
 import CartContext from '../../context/CartContext'
+import PaymentPopup from '../PaymentPopup'
 import './index.css'
 
-const CartSummary = () => (
-  <CartContext.Consumer>
-    {value => {
-      const {cartList} = value
-      const total = cartList.reduce(
-        (acc, each) => acc + each.quantity * each.price,
-        0,
-      )
-      const count = cartList.reduce((acc, each) => acc + each.quantity, 0)
+const CartSummary = () => {
+  const {cartList} = useContext(CartContext)
 
-      return (
-        <div className="cart-summary">
-          <h1 className="order-total-heading">
-            Order Total: <span>Rs {total}/-</span>
-          </h1>
-          <p className="cart-count">{count} items in cart</p>
-          <button type="button" className="checkout-btn">
-            Checkout
-          </button>
-        </div>
-      )
-    }}
-  </CartContext.Consumer>
-)
+  const total = cartList.reduce(
+    (acc, item) => acc + item.price * item.quantity,
+    0,
+  )
+
+  const count = cartList.reduce((acc, item) => acc + item.quantity, 0)
+
+  return (
+    <div className="cart-summary">
+      <h1 className="order-total-heading">
+        Order Total: <span className="total-amount">Rs {total}/-</span>
+      </h1>
+      <p className="cart-count">{count} Items in cart</p>
+
+      <PaymentPopup
+        cartItems={cartList}
+        total={total}
+        count={count}
+        disabled={cartList.length === 0}
+      />
+    </div>
+  )
+}
 
 export default CartSummary

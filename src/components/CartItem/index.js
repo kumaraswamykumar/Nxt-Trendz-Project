@@ -1,79 +1,71 @@
 import {BsPlusSquare, BsDashSquare} from 'react-icons/bs'
 import {AiFillCloseCircle} from 'react-icons/ai'
+import {useContext} from 'react'
 import CartContext from '../../context/CartContext'
 import './index.css'
 
-const CartItem = props => (
-  <CartContext.Consumer>
-    {value => {
-      const {
-        removeCartItem,
-        incrementCartItemQuantity,
-        decrementCartItemQuantity,
-      } = value
-      const {cartItemDetails} = props
-      const {id, title, brand, quantity, price, imageUrl} = cartItemDetails
+const CartItem = ({cartItemDetails}) => {
+  const {
+    incrementCartItemQuantity,
+    decrementCartItemQuantity,
+    removeCartItem,
+  } = useContext(CartContext)
 
-      const onRemoveCartItem = () => {
-        removeCartItem(id)
-      }
-      const onIncrement = () => {
-        incrementCartItemQuantity(id)
-      }
-      const onDecrement = () => {
-        decrementCartItemQuantity(id)
-      }
+  const {id, title, brand, quantity, price, imageUrl} = cartItemDetails
 
-      return (
-        <li className="cart-item">
-          <img className="cart-product-image" src={imageUrl} alt={title} />
-          <div className="cart-item-details-container">
-            <div className="cart-product-title-brand-container">
-              <p className="cart-product-title">{title}</p>
-              <p className="cart-product-brand">by {brand}</p>
-            </div>
-            <div className="cart-quantity-container">
-              <button
-                type="button"
-                className="quantity-controller-button"
-                data-testid="minus"
-                onClick={onDecrement}
-              >
-                <BsDashSquare color="#52606D" size={12} />
-              </button>
-              <p className="cart-quantity">{quantity}</p>
-              <button
-                type="button"
-                className="quantity-controller-button"
-                data-testid="plus"
-                onClick={onIncrement}
-              >
-                <BsPlusSquare color="#52606D" size={12} />
-              </button>
-            </div>
-            <div className="total-price-remove-container">
-              <p className="cart-total-price">Rs {price * quantity}/-</p>
-              <button
-                className="remove-button"
-                type="button"
-                data-testid="remove"
-                onClick={onRemoveCartItem}
-              >
-                Remove
-              </button>
-            </div>
-          </div>
+  const onClickPlus = () => {
+    incrementCartItemQuantity(id)
+  }
+
+  const onClickMinus = () => {
+    decrementCartItemQuantity(id)
+  }
+
+  const onClickRemove = () => {
+    removeCartItem(id)
+  }
+
+  return (
+    <li className="cart-item">
+      <img src={imageUrl} alt={title} className="cart-item-image" />
+
+      <div className="cart-item-details">
+        <h1 className="cart-item-title">{title}</h1>
+        <p className="cart-item-brand">Brand: {brand}</p>
+
+        <div className="cart-quantity-container">
           <button
-            className="delete-button"
             type="button"
-            onClick={onRemoveCartItem}
+            data-testid="minus"
+            className="quantity-btn"
+            onClick={onClickMinus}
           >
-            <AiFillCloseCircle color="#616E7C" size={20} />
+            <BsDashSquare />
           </button>
-        </li>
-      )
-    }}
-  </CartContext.Consumer>
-)
+          <p className="cart-quantity">{quantity}</p>
+          <button
+            type="button"
+            data-testid="plus"
+            className="quantity-btn"
+            onClick={onClickPlus}
+          >
+            <BsPlusSquare />
+          </button>
+        </div>
+
+        <p className="cart-item-price">Rs {price * quantity}/-</p>
+      </div>
+
+      <button
+        type="button"
+        data-testid="remove"
+        className="remove-btn"
+        onClick={onClickRemove}
+      >
+        <AiFillCloseCircle size={20} />
+      </button>
+    </li>
+  )
+}
 
 export default CartItem

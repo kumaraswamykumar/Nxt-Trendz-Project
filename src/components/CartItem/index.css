@@ -1,111 +1,73 @@
 .cart-item {
   display: flex;
   align-items: center;
+  justify-content: space-between;
   background-color: #ffffff;
-  padding: 16px;
-  margin-bottom: 16px;
-  box-shadow: 0 4px 16px 0 #eaebed;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 10px 16px;
+  margin-bottom: 10px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+}
+
+.cart-item-image {
+  width: 60px;
+  height: 60px;
   border-radius: 8px;
-}
-
-@media screen and (min-width: 768px) {
-  .cart-item {
-    margin-bottom: 24px;
-    padding: 24px 36px;
-  }
-}
-
-.cart-product-image {
-  width: 90px;
-  height: 90px;
-  border-radius: 4px;
   object-fit: cover;
 }
 
-.cart-item-details-container {
-  margin-left: 16px;
+.cart-item-details {
   flex-grow: 1;
+  padding-left: 14px;
+  text-align: left;
 }
 
-@media screen and (min-width: 768px) {
-  .cart-item-details-container {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
+.cart-item-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: #1e293b;
 }
 
-.cart-product-title {
-  color: #171f46;
-  font-family: 'Roboto';
+.cart-item-brand {
   font-size: 14px;
-  font-weight: 500;
-  margin: 0;
-}
-
-.cart-product-brand {
-  color: #64748b;
-  font-family: 'Roboto';
-  font-size: 12px;
-  margin: 4px 0 0;
+  color: #475569;
+  margin: 4px 0;
 }
 
 .cart-quantity-container {
   display: flex;
   align-items: center;
-  margin-top: 8px;
-}
-
-.quantity-controller-button {
-  background: transparent;
-  border: none;
-  cursor: pointer;
-  padding: 0;
-}
-
-.cart-quantity {
-  color: #52606d;
-  font-size: 14px;
-  font-weight: 500;
-  margin: 0 8px;
-}
-
-.total-price-remove-container {
-  display: flex;
-  align-items: center;
   gap: 8px;
-  margin-top: 8px;
 }
 
-.cart-total-price {
-  color: #0b69ff;
-  font-weight: 500;
-  font-size: 16px;
-}
-
-.remove-button {
+.quantity-btn {
   background: none;
-  color: #334155;
   border: none;
-  font-size: 12px;
   cursor: pointer;
 }
 
-@media screen and (min-width: 768px) {
-  .remove-button {
-    display: none;
-  }
+.cart-item-price {
+  font-size: 15px;
+  color: #0f172a;
+  font-weight: 500;
+  margin-top: 6px;
 }
 
-.delete-button {
+.remove-btn {
   background: none;
   border: none;
-  margin-left: 16px;
   cursor: pointer;
 }
 
 @media screen and (max-width: 767px) {
-  .delete-button {
-    display: none;
+  .cart-item {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .cart-item-details {
+    padding: 10px 0;
   }
 }

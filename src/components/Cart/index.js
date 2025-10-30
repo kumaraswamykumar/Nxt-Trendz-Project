@@ -15,9 +15,14 @@ class Cart extends Component {
         alt="cart empty"
         className="empty-cart-image"
       />
-      <h1>Your Cart Is Empty</h1>
+      <h1 className="empty-cart-title">Your Cart Is Empty</h1>
+      <p className="empty-cart-text">
+        Looks like you haven’t added anything to your cart yet.
+      </p>
       <Link to="/products">
-        <button type="button">Shop Now</button>
+        <button type="button" className="shop-now-btn">
+          Shop Now
+        </button>
       </Link>
     </div>
   )
@@ -36,11 +41,13 @@ class Cart extends Component {
             Remove All
           </button>
         </div>
+
         <ul className="cart-items-list">
           {cartList.map(eachItem => (
             <CartItem key={eachItem.id} cartItemDetails={eachItem} />
           ))}
         </ul>
+
         <CartSummary />
       </div>
     </div>
