@@ -1,0 +1,41 @@
+.cart-summary {
+  margin-top: 24px;
+  border-top: 2px solid #e2e8f0;
+  padding-top: 16px;
+  text-align: right;
+}
+
+.order-total-heading {
+  font-size: 20px;
+  font-weight: bold;
+  color: #1e293b;
+  margin: 0;
+}
+
+.cart-count {
+  font-size: 14px;
+  color: #64748b;
+  margin: 8px 0 16px;
+}
+
+.checkout-btn {
+  background-color: #3b82f6;
+  color: #ffffff;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.checkout-btn:hover {
+  background-color: #2563eb;
+}
+
+/* Responsive alignment for small devices */
+@media screen and (max-width: 767px) {
+  .cart-summary {
+    text-align: center;
+  }
+}
